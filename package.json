@@ -1,0 +1,33 @@
+{
+  "name": "us-code",
+  "version": "1.0.0",
+  "description": "Complete United States Code in structured JSON format",
+  "main": "index.js",
+  "scripts": {
+    "download": "bash scripts/download.sh",
+    "parse": "node scripts/parse-xml.js",
+    "validate": "node scripts/validate.js",
+    "update": "npm run download && npm run parse && npm run validate",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CourtGPT/us-code.git"
+  },
+  "keywords": [
+    "us-code",
+    "federal-law",
+    "legal-data",
+    "open-source",
+    "government-data"
+  ],
+  "author": "CourtGPT",
+  "license": "Unlicense",
+  "bugs": {
+    "url": "https://github.com/CourtGPT/us-code/issues"
+  },
+  "homepage": "https://github.com/CourtGPT/us-code#readme",
+  "dependencies": {
+    "xml2js": "^0.6.2"
+  }
+}
