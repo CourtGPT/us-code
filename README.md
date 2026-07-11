@@ -31,8 +31,7 @@ us-code/
 │   ├── parse-xml.js             # Parse XML to JSON
 │   └── validate.js              # Validate against schema
 └── .github/workflows/
-    ├── weekly-update.yml        # Automated weekly updates
-    └── validate.yml             # PR validation
+    └── update.yml               # Scheduled/manual update PRs
 ```
 
 ## Data Format
@@ -87,13 +86,9 @@ console.log(section1.text);
 
 ## Automation
 
-This repository is automatically updated every Sunday at 00:00 UTC via GitHub Actions:
+GitHub Actions checks the official OLRC release-point page every Sunday at 00:00 UTC and can also be started manually. The updater discovers the current public-law release and XML archive instead of hard-coding a release number, stages the archive, generates deterministic JSON, validates the output, and opens a pull request only when the generated data changes. A no-change run creates no commit.
 
-1. Downloads latest XML from uscode.house.gov
-2. Parses XML to structured JSON
-3. Validates against schema
-4. Commits changes if detected
-5. Tags release with date
+The pull request includes `data/metadata.json`, which records the source release point, source URL, parser, title count, and section count. The workflow requires the parser fixture tests and data validation to pass before it opens or updates the pull request.
 
 ## Contributing
 

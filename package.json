@@ -8,7 +8,7 @@
     "parse": "node scripts/parse-xml.js",
     "validate": "node scripts/validate.js",
     "update": "npm run download && npm run parse && npm run validate",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test test/*.test.js"
   },
   "repository": {
     "type": "git",

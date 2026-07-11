@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "United States Code title export",
+  "type": "object",
+  "required": ["title", "titleName", "sourceRelease", "sourceUrl", "sections"],
+  "properties": {
+    "title": { "type": "string", "minLength": 1 },
+    "titleName": { "type": "string", "minLength": 1 },
+    "sourceRelease": { "type": "string", "pattern": "^[0-9]+-[0-9]+$" },
+    "sourceUrl": { "type": "string", "format": "uri" },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["section", "sectionName", "text", "sourceUrl"],
+        "properties": {
+          "section": { "type": "string", "minLength": 1 },
+          "sectionName": { "type": "string", "minLength": 1 },
+          "text": { "type": "string" },
+          "notes": { "type": "array", "items": { "type": "string" } },
+          "amendments": { "type": "array", "items": { "type": "string" } },
+          "effectiveDate": { "type": ["string", "null"] },
+          "sourceUrl": { "type": "string", "format": "uri" }
+        }
+      }
+    }
+  }
+}

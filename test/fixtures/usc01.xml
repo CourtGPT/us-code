@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<uscDoc xmlns="http://xml.house.gov/schemas/uslm/1.0" identifier="/us/usc/t1">
+  <meta><docNumber>1</docNumber></meta>
+  <main>
+    <title identifier="/us/usc/t1"><heading>GENERAL PROVISIONS</heading>
+      <chapter identifier="/us/usc/t1/ch1"><heading>RULES OF CONSTRUCTION</heading>
+        <section identifier="/us/usc/t1/s1"><num value="1">§ 1.</num><heading>Words denoting number</heading><content><p>Words and phrases have the meaning provided by law.</p></content></section>
+        <section identifier="/us/usc/t1/s2"><num value="2">§ 2.</num><heading>County</heading><content><p>“County” includes a parish.</p></content></section>
+      </chapter>
+    </title>
+  </main>
+</uscDoc>
