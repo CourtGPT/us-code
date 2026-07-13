@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<uscDoc xmlns="http://xml.house.gov/schemas/uslm/1.0" xmlns:dc="http://purl.org/dc/elements/1.1/" identifier="/us/usc/t5a">
+  <meta>
+    <dc:title>Title 5 Appendix</dc:title>
+    <docNumber>5a</docNumber>
+  </meta>
+  <appendix identifier="/us/usc/t5a">
+    <heading>Title 5—APPENDIX</heading>
+    <compiledAct>
+      <section status="transferred">
+        <num value="1">[§ 1.</num>
+        <heading>Transferred</heading>
+        <content>Transferred to another title.</content>
+      </section>
+    </compiledAct>
+  </appendix>
+</uscDoc>

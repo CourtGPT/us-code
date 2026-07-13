@@ -46,14 +46,16 @@ function collectNotes(section) {
 
 function collectSections(node, sourceRelease, titleNumber) {
   const sections = [];
-  for (const section of findAll(node, 'section')) {
+  for (const section of [...findAll(node, 'section'), ...findAll(node, 'courtRule')]) {
     const identifier = section.$?.identifier || '';
     const match = identifier.match(/\/s([^/]+)$/u);
-    if (!match) continue;
-    const sectionNumber = match[1];
+    const numNode = first(section, 'num');
+    const sectionNumber = match?.[1] || numNode?.$?.value || '';
+    if (!sectionNumber) continue;
     const heading = cleanText(first(section, 'heading')) || `Section ${sectionNumber}`;
     const content = cleanText(first(section, 'content'));
-    const sourceUrl = `https://uscode.house.gov/view.xhtml?req=${encodeURIComponent(identifier)}`;
+    const sourceIdentifier = identifier || `/us/usc/t${Number(titleNumber)}/s${sectionNumber}`;
+    const sourceUrl = `https://uscode.house.gov/view.xhtml?req=${encodeURIComponent(sourceIdentifier)}`;
     const notes = collectNotes(section);
     sections.push({
       section: sectionNumber,
@@ -80,13 +82,13 @@ async function parseXmlFile(xmlPath, release) {
   const document = parsed.uscDoc;
   if (!document) throw new Error(`Missing uscDoc root in ${xmlPath}`);
   const meta = first(document, 'meta') || {};
-  const titleNode = findAll(first(document, 'main'), 'title')[0];
-  if (!titleNode) throw new Error(`Missing title element in ${xmlPath}`);
+  const titleNode = findAll(first(document, 'main'), 'title')[0] || findAll(document, 'appendix')[0];
+  if (!titleNode) throw new Error(`Missing title or appendix element in ${xmlPath}`);
   const titleNumber = String(first(meta, 'docNumber') || path.basename(xmlPath).match(/usc([0-9]+)\.xml$/u)?.[1] || '').padStart(2, '0');
-  const titleName = cleanText(first(titleNode, 'heading')) || `Title ${titleNumber}`;
+  const titleName = cleanText(first(titleNode, 'heading')) || cleanText(first(meta, 'dc:title')) || `Title ${titleNumber}`;
   const identifier = titleNode.$?.identifier || `/us/usc/t${Number(titleNumber)}`;
-  const sections = collectSections(first(document, 'main'), release.releasePoint, titleNumber);
-  if (!sections.length) throw new Error(`No sections found in ${xmlPath}`);
+  const sections = collectSections(document, release.releasePoint, titleNumber);
+  if (!sections.length && !titleNumber.toLowerCase().endsWith('a')) throw new Error(`No sections found in ${xmlPath}`);
   return {
     title: titleNumber,
     titleName,

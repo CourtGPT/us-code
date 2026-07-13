@@ -14,7 +14,8 @@ function validateTitle(title, filename) {
       throw new Error(`${filename}: missing ${field}`);
     }
   }
-  if (!Array.isArray(title.sections) || !title.sections.length) throw new Error(`${filename}: sections must be non-empty`);
+  const isAppendix = String(title.title).toLowerCase().endsWith('a');
+  if (!Array.isArray(title.sections) || (!title.sections.length && !isAppendix)) throw new Error(`${filename}: sections must be non-empty`);
   for (const [index, section] of title.sections.entries()) {
     for (const field of ['section', 'sectionName', 'text', 'sourceUrl']) {
       if (section[field] === undefined || section[field] === null) throw new Error(`${filename}: sections[${index}] missing ${field}`);

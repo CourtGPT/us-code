@@ -14,6 +14,8 @@ test('parses USLM fixture deterministically', async () => {
   const metadataPath = path.join(tempDir, 'metadata.json');
   fs.mkdirSync(inputDir, { recursive: true });
   fs.copyFileSync(path.join(fixtureDir, 'usc01.xml'), path.join(inputDir, 'usc01.xml'));
+  fs.copyFileSync(path.join(fixtureDir, 'usc05A.xml'), path.join(inputDir, 'usc05A.xml'));
+  fs.copyFileSync(path.join(fixtureDir, 'usc50A.xml'), path.join(inputDir, 'usc50A.xml'));
   const releasePath = path.join(tempDir, 'release.json');
   fs.writeFileSync(releasePath, JSON.stringify({
     source: 'Office of the Law Revision Counsel',
@@ -25,10 +27,17 @@ test('parses USLM fixture deterministically', async () => {
   }));
   const first = await parseXML({ inputDir, outputDir, metadataPath, releasePath });
   const firstOutput = fs.readFileSync(path.join(outputDir, 'title-01-general-provisions.json'), 'utf8');
+  const firstAppendixOutput = fs.readFileSync(path.join(outputDir, 'title-5a-title-5-appendix.json'), 'utf8');
+  const firstEmptyAppendixOutput = fs.readFileSync(path.join(outputDir, 'title-50a-title-50-appendix.json'), 'utf8');
   const second = await parseXML({ inputDir, outputDir, metadataPath, releasePath });
   const secondOutput = fs.readFileSync(path.join(outputDir, 'title-01-general-provisions.json'), 'utf8');
+  const secondAppendixOutput = fs.readFileSync(path.join(outputDir, 'title-5a-title-5-appendix.json'), 'utf8');
+  const secondEmptyAppendixOutput = fs.readFileSync(path.join(outputDir, 'title-50a-title-50-appendix.json'), 'utf8');
   assert.deepEqual(first, second);
   assert.equal(firstOutput, secondOutput);
-  assert.equal(first.titleCount, 1);
-  assert.ok(first.sectionCount >= 2);
+  assert.equal(firstOutput, secondOutput);
+  assert.equal(firstAppendixOutput, secondAppendixOutput);
+  assert.equal(firstEmptyAppendixOutput, secondEmptyAppendixOutput);
+  assert.equal(first.titleCount, 3);
+  assert.ok(first.sectionCount >= 3);
 });
